@@ -54,7 +54,11 @@ def page(p):
           (f'<a href="/parasha/{slug(next_["en"])}/">פרשת {next_["he"]} ←</a>' if next_ else "") + '</div>'
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "headline": title, "description": desc, "inLanguage": "he", "url": B.SITE + path,
-         "author": {"@id": B.BUSINESS_ID}, "publisher": {"@id": B.BUSINESS_ID}, "about": f"פרשת {he}"},
+         "image": B.SITE + "/media/og.jpg", "datePublished": B.UPLOAD_TS, "dateModified": B.UPLOAD_TS,
+         "author": {"@type": "Person", "@id": B.SITE + "/#lior", "name": "ליאור ממו", "url": B.SITE + "/"},
+         "publisher": {"@type": "Organization", "@id": B.BUSINESS_ID, "name": "ליאור ממו – חזן, פייטן ונגן עוד",
+                       "url": B.SITE + "/", "logo": {"@type": "ImageObject", "url": B.SITE + "/favicon.svg"}},
+         "about": f"פרשת {he}"},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "ליאור ממו", "item": B.SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "פרשות השבוע", "item": B.SITE + "/parasha/"},

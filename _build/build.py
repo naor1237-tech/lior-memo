@@ -8,6 +8,7 @@ SITE = "https://lior-mamo.netlify.app"
 PHONE, PHONE_INTL = "050-6737715", "+972-50-673-7715"
 WA = "https://wa.me/972506737715"
 UPLOAD = "2026-11-22"
+UPLOAD_TS = UPLOAD + "T12:00:00+02:00"  # Google: uploadDate must be full ISO 8601 with timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 VIDEOS = {
@@ -286,7 +287,7 @@ BUSINESS_ID = SITE + "/#business"
 def video_ld(vid):
     n, d, dur = VIDEOS[vid]
     return {"@type":"VideoObject","name":n,"description":d,"thumbnailUrl":f"{SITE}/media/{vid}.jpg",
-            "contentUrl":f"{SITE}/v/{vid}.mp4","uploadDate":UPLOAD,"duration":dur,"inLanguage":"he"}
+            "contentUrl":f"{SITE}/v/{vid}.mp4","uploadDate":UPLOAD_TS,"duration":dur,"inLanguage":"he"}
 
 def head(title, desc, path, ld, image="og.jpg"):
     url = SITE + path
@@ -557,7 +558,7 @@ def sitemap():
             secs += int(re.search(r"(\d+)S", dur).group(1))
             x.append(f"    <video:video><video:thumbnail_loc>{SITE}/media/{v}.jpg</video:thumbnail_loc><video:title>{html.escape(n)}</video:title>"
                      f"<video:description>{html.escape(d)}</video:description><video:content_loc>{SITE}/v/{v}.mp4</video:content_loc>"
-                     f"<video:duration>{secs}</video:duration><video:publication_date>{UPLOAD}</video:publication_date></video:video>")
+                     f"<video:duration>{secs}</video:duration><video:publication_date>{UPLOAD_TS}</video:publication_date></video:video>")
         x.append("  </url>")
     for lp in ("negishut","privacy","terms"):
         x.append(f"  <url><loc>{SITE}/{lp}/</loc><lastmod>{UPLOAD}</lastmod><priority>0.3</priority></url>")
